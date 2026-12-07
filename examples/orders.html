@@ -6,13 +6,14 @@
   <title>订单列表 · 前端术语示例</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
-  <script src="orders.js" defer></script>
+  <script src="orders.js" type="module"></script>
 </head>
 <body>
   <header class="site-header">
     <nav class="shell nav" aria-label="页面示例">
       <span class="brand">前端术语示例</span>
       <a href="orders.html" aria-current="page">订单列表</a>
+      <a href="order-detail.html">订单详情</a>
       <a href="contact.html">联系人表单</a>
     </nav>
   </header>
@@ -120,6 +121,7 @@
       <form method="dialog"><button autofocus>关闭</button></form>
     </div>
     <dl id="order-details"></dl>
+    <a id="full-order-link" class="button" href="order-detail.html">查看完整订单</a>
   </dialog>
 
   <dialog id="archive-dialog" aria-labelledby="archive-title" aria-describedby="archive-message">
