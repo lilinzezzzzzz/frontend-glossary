@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>订单列表 · 前端术语示例</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="orders.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="shell nav" aria-label="页面示例">
+      <span class="brand">前端术语示例</span>
+      <a href="orders.html" aria-current="page">订单列表</a>
+      <a href="contact.html">联系人表单</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <div class="page-heading">
+      <h1>订单列表</h1>
+      <p>用模拟订单体验筛选、分页和详情抽屉。刷新页面会还原订单数据，筛选和页码由 URL 恢复。</p>
+    </div>
+    <noscript><p class="notice error">启用 JavaScript 后即可操作示例。</p></noscript>
+
+    <div class="demo-layout">
+      <section class="panel order-panel" aria-labelledby="orders-title">
+        <div class="panel-heading">
+          <h2 id="orders-title" tabindex="-1">订单记录</h2>
+          <button type="button" id="open-filters" hidden>筛选</button>
+        </div>
+        <div id="desktop-filters">
+          <search id="filter-controls">
+            <form id="filters" class="filters" action="orders.html" method="get" aria-label="订单筛选">
+              <div class="field">
+                <label for="query">订单号</label>
+                <input id="query" name="q" type="search" placeholder="例如 AB" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="order-status">订单状态</label>
+                <select id="order-status" name="status">
+                  <option value="">全部状态</option>
+                  <option value="paid">已支付</option>
+                  <option value="pending">待支付</option>
+                  <option value="shipped">已发货</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sort">排序</label>
+                <select id="sort" name="sort">
+                  <option value="">日期从新到旧</option>
+                  <option value="amount">金额从高到低</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="from">开始日期</label>
+                <input id="from" name="from" type="date">
+              </div>
+              <div class="field">
+                <label for="to">结束日期</label>
+                <input id="to" name="to" type="date">
+              </div>
+              <button type="submit" class="primary">查询</button>
+            </form>
+          </search>
+        </div>
+
+        <p id="order-status-message" class="result-status" role="status"></p>
+        <div class="notice error" id="order-error" hidden>
+          <span>列表请求失败，请重试。</span>
+          <button type="button" id="retry">重试</button>
+        </div>
+        <div class="blank" id="order-empty" hidden>
+          <p id="empty-message">没有匹配的订单。</p>
+          <button type="button" id="clear-filters">清空筛选</button>
+        </div>
+        <div class="table-scroll" id="table-scroll" role="region" aria-labelledby="orders-title" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">订单号</th><th scope="col">客户</th><th scope="col">日期</th>
+                <th scope="col">金额</th><th scope="col">状态</th><th scope="col">操作</th>
+              </tr>
+            </thead>
+            <tbody id="order-rows"></tbody>
+          </table>
+        </div>
+        <p class="hint table-hint">横向滚动表格可查看状态和操作。</p>
+        <nav class="pagination" id="pagination" aria-label="订单分页" hidden>
+          <button type="button" id="prev">上一页</button>
+          <span id="page-number"></span>
+          <button type="button" id="next">下一页</button>
+        </nav>
+      </section>
+
+      <aside class="panel scenarios" aria-labelledby="scenarios-title">
+        <h2 id="scenarios-title">试试这些场景</h2>
+        <a class="button" href="orders.html?status=paid&amp;page=3">打开已支付订单第 3 页</a>
+        <button type="button" id="simulate-race">模拟旧响应晚到</button>
+        <p class="hint">先请求 A，再请求 AB。观察 AB 先返回后，迟到的 A 如何被忽略。</p>
+        <button type="button" id="simulate-list-error">模拟列表请求失败</button>
+        <label class="check-row"><input type="checkbox" id="simulate-archive-error"> 模拟下次归档失败</label>
+        <ol class="request-log" id="request-log" aria-label="模拟请求记录" role="log"></ol>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="filter-dialog" class="drawer" aria-labelledby="filter-title">
+    <div class="dialog-heading">
+      <h1 id="filter-title">筛选订单</h1>
+      <button type="button" data-close-dialog autofocus>关闭</button>
+    </div>
+    <div id="mobile-filters"></div>
+  </dialog>
+
+  <dialog id="details-dialog" class="drawer" aria-labelledby="details-title">
+    <div class="dialog-heading">
+      <h1 id="details-title">订单详情</h1>
+      <form method="dialog"><button autofocus>关闭</button></form>
+    </div>
+    <dl id="order-details"></dl>
+  </dialog>
+
+  <dialog id="archive-dialog" aria-labelledby="archive-title" aria-describedby="archive-message">
+    <h1 id="archive-title">归档订单</h1>
+    <p id="archive-message"></p>
+    <p id="archive-error" class="notice error" role="alert"></p>
+    <form id="archive-form" class="actions">
+      <button type="button" data-close-dialog autofocus>取消</button>
+      <button type="submit" id="archive-submit" class="destructive">确认归档</button>
+    </form>
+  </dialog>
+</body>
+</html>

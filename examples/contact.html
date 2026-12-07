@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>联系人表单 · 前端术语示例</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="contact.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="shell nav" aria-label="页面示例">
+      <span class="brand">前端术语示例</span>
+      <a href="orders.html">订单列表</a>
+      <a href="contact.html" aria-current="page">联系人表单</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <div class="page-heading">
+      <h1>联系人表单</h1>
+      <p>体验字段标签、失焦校验和保存失败后的错误提示。请使用测试数据，刷新后新增记录会清空。</p>
+    </div>
+    <noscript><p class="notice error">启用 JavaScript 后即可操作示例。</p></noscript>
+
+    <div class="demo-layout contact-layout">
+      <section class="panel form-panel" id="contact-editor" aria-labelledby="form-title">
+        <h2 id="form-title">新增联系人</h2>
+        <p id="form-error" class="notice error" role="alert"></p>
+        <p id="form-announcement" class="visually-hidden" role="status"></p>
+        <form id="contact-form" method="post" aria-labelledby="form-title" novalidate>
+          <fieldset id="contact-fields" disabled>
+            <div class="field">
+              <label for="name">姓名 <span class="field-marker" aria-hidden="true">必填</span></label>
+              <input id="name" name="name" type="text" required aria-invalid="false" autocomplete="section-demo name">
+              <p id="name-error" class="field-error"></p>
+            </div>
+            <div class="field">
+              <label for="email">邮箱 <span class="field-marker" aria-hidden="true">必填</span></label>
+              <input id="email" name="email" type="email" placeholder="name@example.com" required
+                aria-invalid="false" autocomplete="section-demo email">
+              <p id="email-error" class="field-error"></p>
+            </div>
+            <div class="field">
+              <label for="note">备注 <span class="field-marker">选填</span></label>
+              <textarea id="note" name="note" rows="4" aria-describedby="note-hint" aria-invalid="false"></textarea>
+              <p id="note-hint" class="hint">最多填写 200 字。</p>
+              <p id="note-error" class="field-error"></p>
+            </div>
+            <div class="actions">
+              <button type="submit" id="save-contact" class="primary">保存</button>
+              <button type="button" id="cancel-contact">取消</button>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+
+      <section class="panel form-panel" id="contact-list" aria-labelledby="contact-list-title" hidden>
+        <h2 id="contact-list-title" tabindex="-1">联系人列表</h2>
+        <p id="contact-status" class="notice success" role="status"></p>
+        <ul class="contacts" id="contacts"></ul>
+        <button type="button" id="new-contact" class="primary">新增联系人</button>
+      </section>
+
+      <aside class="panel scenarios" id="contact-scenarios" aria-labelledby="scenario-title">
+        <h2 id="scenario-title">试试这些场景</h2>
+        <button type="button" id="use-invalid-email" disabled>填入无效邮箱</button>
+        <p class="hint">离开邮箱字段时出现错误，改对后即时清除。</p>
+        <button type="button" id="use-duplicate-email" disabled>填入已占用邮箱</button>
+        <p class="hint">点击「保存」后，服务端模拟错误会显示在邮箱字段下方。</p>
+        <button type="button" id="use-offline" disabled>模拟下次保存失败</button>
+        <p id="contact-scenario-status" class="hint" role="status"></p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
