@@ -188,6 +188,51 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: .
 .contacts { padding-inline-start: 1.1rem; overflow-wrap: anywhere; }
 .contacts li + li { margin-top: .55rem; }
 
+.breadcrumb { margin-bottom: 1rem; font-size: .875rem; }
+.breadcrumb ol, .breadcrumb li { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.breadcrumb ol { list-style: none; margin: 0; padding: 0; }
+.breadcrumb li + li::before { content: "›" / ""; color: var(--muted); }
+.breadcrumb [aria-current="page"] { color: inherit; font-weight: 700; }
+.detail-title { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.detail-title .badge { font-size: .875rem; }
+.status-scenarios { display: grid; gap: .55rem; }
+.status-scenarios [aria-current="page"] { border-color: var(--accent); background: var(--tint); font-weight: 700; }
+
+.tabs { display: flex; gap: .6rem; border-bottom: 1px solid var(--line); }
+.tabs button {
+  position: relative;
+  border: 0;
+  border-radius: .4rem .4rem 0 0;
+  font-weight: 650;
+}
+.tabs [aria-selected="true"] { color: var(--accent); }
+.tabs [aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto .35rem 0;
+  border-bottom: 3px solid currentColor;
+}
+.info-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .9rem;
+  padding-top: 1rem;
+}
+.info-groups section { padding: .9rem; border: 1px solid var(--line); border-radius: .55rem; }
+.info-groups dl { margin-block: .8rem 0; font-size: .875rem; }
+.info-groups dt { margin: 0; }
+.history-content { padding-top: 1rem; }
+.order-timeline {
+  margin: 0;
+  padding-inline-start: 1.3rem;
+  list-style: disc;
+}
+.order-timeline li { padding: .65rem .5rem; }
+.order-timeline li::marker { color: var(--accent); }
+.order-timeline li + li { border-top: 1px solid var(--line); }
+.order-timeline time { display: inline-block; margin-inline-start: .65rem; color: var(--muted); font-size: .875rem; }
+.order-timeline p { color: var(--muted); font-size: .875rem; }
+
 dialog {
   width: min(28rem, 100% - 2rem);
   max-height: 90dvh;

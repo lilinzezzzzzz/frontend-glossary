@@ -1,17 +1,7 @@
-"use strict";
+import { currency, demoOrders, statusLabels } from "./order-data.js";
 
-const statusLabels = { paid: "已支付", pending: "待支付", shipped: "已发货" };
-const customers = ["林韵", "周宁", "何远", "陈晓", "许晨", "赵青"];
-const statusSequence = ["paid", "pending", "paid", "shipped"];
-const currency = new Intl.NumberFormat("zh-CN", { style: "currency", currency: "CNY" });
 const pageSize = 5;
-let orders = Array.from({ length: 32 }, (_, index) => ({
-  id: `ORD-${index % 4 === 0 ? "AB" : "A"}${1042 - index}`,
-  customer: customers[index % customers.length],
-  date: `2026-11-${String(28 - Math.floor(index / 2)).padStart(2, "0")}`,
-  amount: 59 + (index * 73) % 980,
-  status: statusSequence[index % statusSequence.length],
-}));
+let orders = demoOrders;
 
 const byId = (id) => document.getElementById(id);
 const form = byId("filters");
@@ -218,6 +208,7 @@ function createRow(order) {
 
 function openDetails(order) {
   const details = byId("order-details");
+  byId("full-order-link").href = `order-detail.html?${new URLSearchParams({ order: order.id })}`;
   details.replaceChildren();
   for (const [name, value] of Object.entries({
     "订单号": order.id, "客户": order.customer, "日期": order.date,
